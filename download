@@ -1,0 +1,6 @@
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/*
+windows/node_modules/
+windows/dist/
+windows/web/

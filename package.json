@@ -1,0 +1,44 @@
+{
+  "name": "trade-agent-pro",
+  "version": "1.2.0",
+  "description": "Trade Agent Pro desktop app",
+  "main": "main.js",
+  "author": "Trade Agent",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "ru.tradeagent.pro.desktop",
+    "productName": "Trade Agent Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "web/**/*",
+      "package.json",
+      "preload.js"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "extraResources": [
+      {
+        "from": "../helper/dist/PerenosSumm.exe",
+        "to": "PerenosSumm.exe"
+      }
+    ]
+  }
+}

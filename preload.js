@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('workExcel',{open:v=>ipcRenderer.invoke('open-work-copy',v),changed:()=>ipcRenderer.invoke('work-changed'),ack:v=>ipcRenderer.invoke('work-ack',v)});
